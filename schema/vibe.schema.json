@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibecodetagger.dev/schema/vibe.schema.json",
+  "title": "Vibe Transparency Standard manifest",
+  "description": "Schema for a .vibe.yaml / .vibe.json manifest (VTS v0.1).",
+  "type": "object",
+  "required": ["vts", "app", "vibe", "disclosure", "attestation"],
+  "additionalProperties": true,
+  "properties": {
+    "vts": {
+      "description": "VTS spec version this manifest targets.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "app": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": true,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "repository": { "type": "string", "format": "uri" },
+        "version": { "type": "string" },
+        "intendedUse": { "enum": ["hobby", "internal", "production"] }
+      }
+    },
+    "vibe": {
+      "type": "object",
+      "required": ["aiAuthorship", "humanOversight"],
+      "additionalProperties": true,
+      "properties": {
+        "aiAuthorship": { "enum": ["majority-ai", "balanced", "minority-ai"] },
+        "humanOversight": { "enum": ["none", "spot-checked", "reviewed", "audited"] },
+        "tools": { "type": "array", "items": { "type": "string" } },
+        "components": {
+          "type": "object",
+          "additionalProperties": { "enum": ["majority-ai", "balanced", "minority-ai"] },
+          "properties": {
+            "backend": { "enum": ["majority-ai", "balanced", "minority-ai"] },
+            "frontend": { "enum": ["majority-ai", "balanced", "minority-ai"] },
+            "tests": { "enum": ["majority-ai", "balanced", "minority-ai"] },
+            "infra": { "enum": ["majority-ai", "balanced", "minority-ai"] },
+            "docs": { "enum": ["majority-ai", "balanced", "minority-ai"] }
+          }
+        }
+      }
+    },
+    "disclosure": {
+      "type": "object",
+      "required": ["humanReviewed", "securityReviewed", "testing"],
+      "additionalProperties": true,
+      "properties": {
+        "humanReviewed": { "type": "boolean" },
+        "securityReviewed": { "type": "boolean" },
+        "testing": { "enum": ["none", "manual", "automated", "comprehensive"] },
+        "dataHandling": { "enum": ["none", "no-pii", "pii", "sensitive"] },
+        "knownLimitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "required": ["by", "date"],
+      "additionalProperties": true,
+      "properties": {
+        "by": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "format": "date" },
+        "statement": { "type": "string" },
+        "signature": { "type": "string" }
+      }
+    }
+  }
+}

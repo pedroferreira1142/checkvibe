@@ -1,0 +1,38 @@
+# Example Vibe Transparency Standard manifest (VTS v0.1)
+# Place this file as `.vibe.yaml` at the root of your repo.
+# Validate with: vibecheck validate   |   Score with: vibecheck scan
+
+vts: "0.1"
+
+app:
+  name: "Trailhead"
+  description: "A trip-planning app for day hikes."
+  repository: "https://github.com/example/trailhead"
+  version: "1.4.2"
+  intendedUse: "production"
+
+vibe:
+  aiAuthorship: "majority-ai"      # honest and score-neutral by design
+  humanOversight: "reviewed"
+  tools:
+    - "Claude Code"
+  components:
+    backend: "majority-ai"
+    frontend: "balanced"
+    tests: "majority-ai"
+    infra: "minority-ai"
+    docs: "majority-ai"
+
+disclosure:
+  humanReviewed: true
+  securityReviewed: true
+  testing: "comprehensive"
+  dataHandling: "pii"              # stores user accounts + saved trips
+  knownLimitations:
+    - "No load testing beyond 1k concurrent users."
+    - "Offline mode is experimental and not covered by tests."
+
+attestation:
+  by: "Pedro F."
+  date: "2026-06-12"
+  statement: "I attest this disclosure is accurate to the best of my knowledge."

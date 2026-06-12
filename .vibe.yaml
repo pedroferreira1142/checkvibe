@@ -1,0 +1,35 @@
+# Vibe Transparency Standard manifest (VTS v0.1)
+# This project tags itself. Regenerate the badge with: vibecheck badge
+
+vts: "0.1"
+
+app:
+  name: "Vibe Code Tagger"
+  description: "Tag your app as vibe coded and earn a confidence rating."
+  repository: "https://github.com/pedroferreira1142/checkvibe"
+  version: "0.1.0"
+  intendedUse: "hobby"
+
+vibe:
+  aiAuthorship: "majority-ai"
+  humanOversight: "reviewed"
+  tools:
+    - "Claude Code"
+  components:
+    backend: "majority-ai"
+    docs: "majority-ai"
+
+disclosure:
+  humanReviewed: true
+  securityReviewed: false
+  testing: "none"
+  dataHandling: "none"
+  knownLimitations:
+    - "No automated test suite yet (v0.1 is spec + CLI scaffolding)."
+    - "Dependency-health signal requires network access to npm audit."
+    - "Secret and test detectors are heuristics, not exhaustive."
+
+attestation:
+  by: "Pedro F."
+  date: "2026-06-12"
+  statement: "I attest this disclosure is accurate to the best of my knowledge."
